@@ -1,0 +1,180 @@
+/* =======================
+🎯 BASE GLOBAL
+======================= */
+
+QWidget {
+background-color: #1E1F22;
+color: #FFFFFF;
+font-family: "Segoe UI";
+font-size: 10pt;
+}
+
+/* =======================
+🟦 TEXTOS
+======================= */
+
+QLabel {
+color: #FFFFFF;
+}
+
+QLabel#title {
+font-size: 16pt;
+font-weight: bold;
+}
+
+/* =======================
+📦 FRAMES (containers)
+======================= */
+
+QFrame#menu {
+background-color: #181A1B;
+}
+
+QFrame#content {
+background-color: #2B2D31;
+}
+
+/* =======================
+🔘 BOTÕES PADRÃO
+======================= */
+
+QPushButton {
+background-color: #2B2D31 !important;
+border: none;
+padding: 8px;
+text-align: left;
+}
+
+QPushButton:hover {
+background-color: #3A3D42;
+}
+
+QPushButton:pressed {
+background-color: #202225;
+}
+
+/* =======================
+🎯 BOTÃO ATIVO (menu)
+======================= */
+
+QPushButton[active="true"] {
+border-left: 4px solid #4C9AFF;
+background-color: #383a3d;
+}
+
+/* =======================
+🎨 CORES POR MÓDULO
+======================= */
+
+/* Alunos */
+QPushButton[module="alunos"][active="true"] {
+border-left: 4px solid #00C896;
+}
+
+/* Professores */
+QPushButton[module="professores"][active="true"] {
+border-left: 4px solid #FFB020;
+}
+
+/* Disciplinas */
+QPushButton[module="disciplinas"][active="true"] {
+border-left: 4px solid #A66CFF;
+}
+
+/* Departamentos */
+QPushButton[module="departamentos"][active="true"] {
+border-left: 4px solid #FF5C8A;
+}
+
+/* Turmas */
+QPushButton[module="turmas"][active="true"] {
+border-left: 4px solid #00B8D9;
+}
+
+/* Settings */
+QPushButton[module="settings"][active="true"] {
+border-left: 4px solid #9E9E9E;
+}
+
+/* =======================
+🧾 INPUTS
+======================= */
+
+QLineEdit, QComboBox {
+background-color: #2B2D31;
+border: 1px solid #3A3D42;
+padding: 6px;
+border-radius: 4px;
+}
+
+QLineEdit:focus, QComboBox:focus {
+border: 1px solid #4C9AFF;
+}
+
+/* =======================
+📊 TABELA
+======================= */
+
+QTableWidget {
+background-color: #2B2D31;
+gridline-color: #3A3D42;
+border: none;
+}
+
+QHeaderView::section {
+background-color: #202225;
+padding: 5px;
+border: none;
+}
+
+QTableWidget::item:selected {
+background-color: #4C9AFF;
+color: white;
+}
+
+/* =======================
+📜 SCROLLBAR
+======================= */
+
+QScrollBar:vertical {
+background: #1E1F22;
+width: 8px;
+margin: 0px;
+}
+
+QScrollBar::handle:vertical {
+background: #3A3D42;
+border-radius: 4px;
+}
+
+QScrollBar::handle:vertical:hover {
+background: #4C9AFF;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+height: 0;
+}
+
+/* =======================
+🔘 BOTÃO PRIMÁRIO
+======================= */
+
+QPushButton[role="primary"] {
+background-color: #ff4ce7;
+color: white;
+border-radius: 4px;
+}
+
+QPushButton#primary:hover {
+background-color: #3A7BD5;
+}
+
+/* =======================
+⚙️ STATUS BAR
+======================= */
+
+QStatusBar {
+background-color: #181A1B;
+color: #B0B3B8;
+}

@@ -1,0 +1,34 @@
+project/
+│
+├── main.py
+│
+├── core/                # configurações e base do app
+│   ├── app.py
+│   └── config.py
+│
+├── gui/                 # interface (PySide)
+│   ├── ui/              # arquivos .ui (Qt Designer)
+│   ├── views/           # telas convertidas para Python
+│   ├── widgets/         # componentes reutilizáveis (ex: botão custom)
+│   └── resources/       # imagens, ícones
+│
+├── models/              # estrutura dos dados
+│   ├── aluno.py
+│   ├── professor.py
+│   ├── disciplina.py
+│
+├── database/            # acesso ao banco
+│   ├── connection.py
+│   ├── aluno_dao.py
+│   ├── professor_dao.py
+│
+├── controllers/         # lógica entre GUI e banco
+│   ├── aluno_controller.py
+│   ├── professor_controller.py
+│
+├── services/            # regras de negócio (opcional, mas profissional)
+│   ├── aluno_service.py
+│
+└── utils/               # helpers
+    ├── paths.py
+    └── validators.py
