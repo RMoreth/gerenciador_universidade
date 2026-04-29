@@ -15,10 +15,12 @@
 # ///////////////////////////////////////////////////////////////
 
 # IMPORTS
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QPushButton, QSizePolicy, QSpacerItem, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QSizePolicy, QSpacerItem, QVBoxLayout, QWidget
+from PySide6.QtGui import Qt
 
-from utils.style import refresh_style
+# IMPORT CUSTOM WIDGETS
 
+from gui.widgets.custom_widgets import CustomPushButton
 # MAIN WINDOW
 
 
@@ -67,32 +69,79 @@ class MainWindowUI(object):
         self.left_menu_top_layout.setSpacing(0)
 
         # TOP MENU BTNS
-        self.toggle_btn = QPushButton(
-            text="Ocultar menu",
+        self.toggle_btn = CustomPushButton(
+            text="Ocultar",
+            icon_path='menu.png',
+
+        )
+        self.page_home_btn = CustomPushButton(
+            text="Home",
+            icon_path='home.png',
+
+        )
+        self.page_aluno_btn = CustomPushButton(
+            text="Aluno",
+            icon_path='aluno.png',
+            accent="#00C896",
+            is_active=True,
+
+
+
         )
 
-        self.page_aluno_btn = QPushButton(
-            text="Página do aluno",
-        )
+        self.page_professor_btn = CustomPushButton(
+            text="Professor",
+            icon_path='professor.png',
+            accent="#FFB020",
+            is_active=True,
 
-        self.page_professor_btn = QPushButton(
-            text="Página do professor",
+
+
+
         )
-        self.page_curso_btn = QPushButton(
-            text="Página do curso",
+        self.page_curso_btn = CustomPushButton(
+            text="Curso",
+            icon_path='curso.png',
+            accent="#A66CFF",
+            is_active=True,
+
+
+
+
         )
-        self.page_departamento_btn = QPushButton(
-            text="Página do departamento",
+        self.page_departamento_btn = CustomPushButton(
+            text="Departamento",
+            icon_path='departamento.png',
+            accent="#FF5C8A",
+            is_active=True,
+
+
+
+
         )
-        self.page_disciplina_btn = QPushButton(
-            text="Página da disciplina",
+        self.page_disciplina_btn = CustomPushButton(
+            text="Disciplina",
+            icon_path='disciplina.png',
+            is_active=True,
+            accent="#FFD166",
+
+
+
         )
-        self.page_turma_btn = QPushButton(
-            text="Página da turma",
+        self.page_turma_btn = CustomPushButton(
+            text="Turma",
+            icon_path='turma.png',
+            accent="#00B8D9",
+            is_active=True,
+
+
+
+
         )
 
         # ADD TOP MENU BTNS TO TOP FRAME LAYOUT
         self.left_menu_top_layout.addWidget(self.toggle_btn)
+        self.left_menu_top_layout.addWidget(self.page_home_btn)
         self.left_menu_top_layout.addWidget(self.page_aluno_btn)
         self.left_menu_top_layout.addWidget(self.page_professor_btn)
         self.left_menu_top_layout.addWidget(self.page_curso_btn)
@@ -106,19 +155,41 @@ class MainWindowUI(object):
 
         # BOTTOM FRAME MENU
         self.left_menu_bottom_frame = QFrame()
-        self.left_menu_bottom_frame.setStyleSheet("background-color: #383a3d;")
         self.left_menu_bottom_frame.setMinimumHeight(40)
         self.left_menu_bottom_frame.setObjectName("left_menu_bottom_frame")
+
+        self.left_menu_bottom_layout = QVBoxLayout(self.left_menu_bottom_frame)
+        self.left_menu_bottom_layout.setContentsMargins(0, 0, 0, 0)
+        self.left_menu_bottom_layout.setSpacing(0)
+
+        # SETTINGS BTN
+        self.settings_btn = CustomPushButton(
+            text="Configurações",
+            icon_path='setting.png',
+            accent="#9E9E9E",
+            is_active=True,
+        )
+
+        self.left_menu_bottom_layout.addChildWidget(self.settings_btn)
+
+        # LABEL VERSION
+
+        self.left_menu_label_version = QLabel("v0.0.1")
+        self.left_menu_label_version.setAlignment(Qt.AlignCenter)
+        self.left_menu_label_version.setMinimumHeight(30)
+        self.left_menu_label_version.setMaximumHeight(30)
+        self.left_menu_label_version.setStyleSheet("color: #c3ccdf")
 
         # ADD WIDGETS TO LEFT MENU LAYOUT
         self.left_menu_layout.addWidget(self.left_menu_top_frame)
         self.left_menu_layout.addItem(self.left_menu_spacer)
         self.left_menu_layout.addWidget(self.left_menu_bottom_frame)
+        self.left_menu_layout.addWidget(self.left_menu_label_version)
 
         # CONTENT
         self.content = QFrame()
         self.content.setObjectName("content")
-        self.content.setStyleSheet("background-color: #2B2D31;")
+        self.content.setStyleSheet("background-color: #1E1F22;")
         # ADD WIDTGETS TO MAIN LAYOUT
         self.main_layout.addWidget(self.left_menu)
         self.main_layout.addWidget(self.content)

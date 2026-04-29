@@ -18,7 +18,7 @@
 
 import sys
 from PySide6.QtWidgets import QMainWindow, QApplication
-from PySide6.QtCore import QPropertyAnimation
+from PySide6.QtCore import QPropertyAnimation, QEasingCurve
 
 from gui.main_window import MainWindowUI
 
@@ -33,6 +33,10 @@ class MainWindow(QMainWindow):
         self.ui = MainWindowUI()
         self.ui.setup_ui(self)
 
+        # Toggle button
+
+        self.ui.toggle_btn.clicked.connect(self.toggle_menu)
+
         # SHOW APP
 
         self.show()
@@ -45,12 +49,13 @@ class MainWindow(QMainWindow):
 
         width = 50
         if menu_width == 50:
-            width = 240
+            width = 140
         # Start animation
         self.animation = QPropertyAnimation(self.ui.left_menu, b"minimumWidth")
         self.animation.setStartValue(menu_width)
         self.animation.setEndValue(width)
         self.animation.setDuration(500)
+        self.animation.setEasingCurve(QEasingCurve.InOutCirc)
         self.animation.start()
 
 
