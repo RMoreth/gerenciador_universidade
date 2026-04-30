@@ -1,0 +1,123 @@
+class Colors:
+    # CORES BASE (fundos)
+    # BACKGROUND
+    COLOR_BG_PRIMARY = "#0D0F12"   # fundo geral (mais escuro)
+    COLOR_BG_SECONDARY = "#15171C"   # containers
+    COLOR_BG_TERTIARY = "#1C1F26"   # cards / tabela
+    COLOR_BG_HOVER = "#23262E"   # hover geral
+    COLOR_BG_ACTIVE = "#2A2E38"   # item ativo
+
+    # ACCENT (cores principais)
+    COLOR_ACCENT_PRIMARY = "#6C5CE7"   # roxo principal
+    COLOR_ACCENT_HOVER = "#7D6BFF"
+    COLOR_ACCENT_PRESSED = "#5A4ED1"
+
+    COLOR_ACCENT_ALUNOS = "#00C896"
+
+    # TEXTO
+    COLOR_TEXT_PRIMARY = "#FFFFFF"   # títulos
+    COLOR_TEXT_SECONDARY = "#B5BAC1"   # descrições
+    COLOR_TEXT_MUTED = "#7A7F87"   # infos leves
+    COLOR_TEXT_DISABLED = "#5A5F66"
+
+    # BORDAS
+    COLOR_BORDER_DEFAULT = "#2A2E36"
+    COLOR_BORDER_STRONG = "#3A3F47"
+    COLOR_BORDER_FOCUS = "#6C5CE7"
+
+    # BOTÕES
+    # padrão
+    COLOR_BTN_BG = "#1F222A"
+    COLOR_BTN_HOVER = "#2A2E38"
+    COLOR_BTN_PRESSED = "#181A20"
+
+    # primário
+    COLOR_BTN_PRIMARY_BG = COLOR_ACCENT_PRIMARY
+    COLOR_BTN_PRIMARY_TEXT = "#FFFFFF"
+
+    # INPUTS (QlineEdit, ComboBox)
+    COLOR_INPUT_BG = "#1C1F26"
+    COLOR_INPUT_BORDER = "#2A2E36"
+    COLOR_INPUT_FOCUS = COLOR_ACCENT_PRIMARY
+    COLOR_INPUT_TEXT = "#FFFFFF"
+    COLOR_INPUT_PLACEHOLDER = "#7A7F87"
+
+    # TABELA
+    COLOR_TABLE_BG = "#15171C"
+    COLOR_TABLE_ROW_ALT = "#1A1D23"
+    COLOR_TABLE_HOVER = "#23262E"
+    COLOR_TABLE_SELECTED = "#2A2E38"
+
+    COLOR_TABLE_TEXT = "#E6E9ED"
+    COLOR_TABLE_HEADER_BG = "#1C1F26"
+    COLOR_TABLE_HEADER_TEXT = "#9AA0A6"
+
+    # STATUS
+    COLOR_SUCCESS = "#00C896"
+    COLOR_WARNING = "#FFB020"
+    COLOR_ERROR = "#FF5C8A"
+    COLOR_INFO = "#4C9AFF"
+
+    # TAGS (ACTIVE/INACTIVE)
+    # active
+    COLOR_TAG_ACTIVE_BG = "#1F3D36"
+    COLOR_TAG_ACTIVE_TEXT = "#00C896"
+
+    # inactive
+    COLOR_TAG_INACTIVE_BG = "#2A2E36"
+    COLOR_TAG_INACTIVE_TEXT = "#7A7F87"
+
+    def get_colors_dict():
+        return {"COLOR_BG_PRIMARY": Colors.COLOR_BG_PRIMARY,
+                "COLOR_BG_SECONDARY": Colors.COLOR_BG_SECONDARY,
+                "COLOR_BG_TERTIARY": Colors.COLOR_BG_TERTIARY,
+                "COLOR_BG_HOVER": Colors.COLOR_BG_HOVER,
+                "COLOR_BG_ACTIVE": Colors.COLOR_BG_ACTIVE,
+
+                "COLOR_ACCENT_PRIMARY": Colors.COLOR_ACCENT_PRIMARY,
+                "COLOR_ACCENT_HOVER": Colors.COLOR_ACCENT_HOVER,
+                "COLOR_ACCENT_PRESSED": Colors.COLOR_ACCENT_PRESSED,
+                "COLOR_ACCENT_ALUNOS": Colors.COLOR_ACCENT_ALUNOS,
+
+                "COLOR_TEXT_PRIMARY": Colors.COLOR_TEXT_PRIMARY,
+                "COLOR_TEXT_SECONDARY": Colors.COLOR_TEXT_SECONDARY,
+                "COLOR_TEXT_MUTED": Colors.COLOR_TEXT_MUTED,
+                "COLOR_TEXT_DISABLED": Colors.COLOR_TEXT_DISABLED,
+
+                "COLOR_BORDER_DEFAULT": Colors.COLOR_BORDER_DEFAULT,
+                "COLOR_BORDER_STRONG": Colors.COLOR_BORDER_STRONG,
+                "COLOR_BORDER_FOCUS": Colors.COLOR_BORDER_FOCUS,
+
+                "COLOR_BTN_BG": Colors.COLOR_BTN_BG,
+                "COLOR_BTN_HOVER": Colors.COLOR_BTN_HOVER,
+                "COLOR_BTN_PRESSED": Colors.COLOR_BTN_PRESSED,
+
+                "COLOR_BTN_PRIMARY_BG": Colors.COLOR_BTN_PRIMARY_BG,
+                "COLOR_BTN_PRIMARY_TEXT": Colors.COLOR_BTN_PRIMARY_TEXT,
+
+                "COLOR_INPUT_BG": Colors.COLOR_INPUT_BG,
+                "COLOR_INPUT_BORDER": Colors.COLOR_INPUT_BORDER,
+                "COLOR_INPUT_FOCUS": Colors.COLOR_INPUT_FOCUS,
+                "COLOR_INPUT_TEXT": Colors.COLOR_INPUT_TEXT,
+                "COLOR_INPUT_PLACEHOLDER": Colors.COLOR_INPUT_PLACEHOLDER,
+
+                "COLOR_TABLE_BG": Colors.COLOR_TABLE_BG,
+                "COLOR_TABLE_ROW_ALT": Colors.COLOR_TABLE_ROW_ALT,
+                "COLOR_TABLE_HOVER": Colors.COLOR_TABLE_HOVER,
+                "COLOR_TABLE_SELECTED": Colors.COLOR_TABLE_SELECTED,
+
+                "COLOR_TABLE_TEXT": Colors.COLOR_TABLE_TEXT,
+                "COLOR_TABLE_HEADER_BG": Colors.COLOR_TABLE_HEADER_BG,
+                "COLOR_TABLE_HEADER_TEXT": Colors.COLOR_TABLE_HEADER_TEXT,
+
+                "COLOR_SUCCESS": Colors.COLOR_SUCCESS,
+                "COLOR_WARNING": Colors.COLOR_WARNING,
+                "COLOR_ERROR": Colors.COLOR_ERROR,
+                "COLOR_INFO": Colors.COLOR_INFO,
+
+                "COLOR_TAG_ACTIVE_BG": Colors.COLOR_TAG_ACTIVE_BG,
+                "COLOR_TAG_ACTIVE_TEXT": Colors.COLOR_TAG_ACTIVE_TEXT,
+
+                "COLOR_TAG_INACTIVE_BG": Colors.COLOR_TAG_INACTIVE_BG,
+                "COLOR_TAG_INACTIVE_TEXT": Colors.COLOR_TAG_INACTIVE_TEXT,
+                }

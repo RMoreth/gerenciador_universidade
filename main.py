@@ -20,6 +20,9 @@ import sys
 from PySide6.QtWidgets import QMainWindow, QApplication
 from PySide6.QtCore import QPropertyAnimation, QEasingCurve
 
+from utils.paths import UTILS_DIR, ICON_DOWN
+from utils.colors import Colors
+
 from gui.main_window import MainWindowUI
 
 # MAIN WINDOW
@@ -40,6 +43,14 @@ class MainWindow(QMainWindow):
         # SHOW APP
 
         self.show()
+
+    def load_stylesheet(self):
+        with open(UTILS_DIR / 'style.qss', "r", encoding="utf-8") as f:
+            style = f.read()
+
+        return style.format(ICON_DOWN=str(ICON_DOWN).replace("\\", "/"),
+                            **Colors.get_colors_dict()
+                            )
 
     def toggle_menu(self):
         # get menu width
@@ -63,4 +74,5 @@ class MainWindow(QMainWindow):
 if __name__ == "__main__":
     app = QApplication(sys.argv)
     window = MainWindow()
+    app.setStyleSheet(window.load_stylesheet())
     sys.exit(app.exec())

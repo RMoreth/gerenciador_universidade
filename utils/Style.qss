@@ -1,0 +1,68 @@
+QWidget {{
+    background-color: {COLOR_BG_PRIMARY};
+    color: {COLOR_TEXT_PRIMARY};
+}}
+
+
+
+QComboBox {{
+    background-color: {COLOR_INPUT_BG};
+    border: 1px solid {COLOR_INPUT_BORDER};
+    border-radius: 6px;
+    color: {COLOR_INPUT_TEXT};
+    padding: 6px 8px;
+}}
+QComboBox::drop-down {{
+    border: none;
+    width: 25px;
+    background: transparent;
+
+}}
+QComboBox::down-arrow {{
+    image: url("{ICON_DOWN}");
+    width: 12px;
+    height: 12px;
+}}
+QComboBox:focus {{
+    background-color: {COLOR_ACCENT_PRIMARY};
+    
+}}
+QComboBox:hover {{
+    background-color: {COLOR_BTN_HOVER};
+
+}}
+QComboBox::drop-down:hover {{
+    background-color: {COLOR_BTN_HOVER};
+
+}}
+QComboBox::drop-down:pressed {{
+    background-color: {COLOR_BTN_PRESSED};
+
+}}
+
+#pagealunos QPushButton {{
+    background-color: {COLOR_BORDER_FOCUS};
+    border-radius: 6px;
+    padding: 6px;
+}}
+
+#pagealunos QPushButton:hover {{
+    background-color: {COLOR_BTN_HOVER};
+}}
+
+#pagealunos QPushButton:pressed {{
+    background-color: {COLOR_BTN_PRESSED};
+}}
+
+#pagealunos QLineEdit {{
+    background-color: {COLOR_ACCENT_ALUNOS};
+    color: {COLOR_INPUT_TEXT};
+    border: 1px solid {COLOR_INPUT_BORDER};
+    border-radius: 6px;
+    padding: 6px 8px;
+}}
+
+#paealunos QLineEdit:focus {{
+    border: 1px solid {COLOR_ACCENT_PRIMARY};
+}}
+

@@ -29,7 +29,16 @@ GUI_DIR = BASE_DIR / "gui"
 RESOURCES_DIR = GUI_DIR / "resources"
 ICONS_DIR = RESOURCES_DIR / "icons"
 
+# UTILS
+
+UTILS_DIR = BASE_DIR / "utils"
+
+# ICON DOWN ARROW
+
+ICON_DOWN = ICONS_DIR / "down-arrow.png"
+
 
 print(f"gui---{GUI_DIR}")
 print(f"resources---{RESOURCES_DIR}")
 print(f"icons---{ICONS_DIR}")
+print(f"utils---{UTILS_DIR}")

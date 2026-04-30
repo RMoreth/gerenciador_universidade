@@ -17,9 +17,10 @@
 # IMPORTS
 
 from PySide6.QtWidgets import QPushButton
-from PySide6.QtGui import QIcon, QPainter, QPixmap, Qt
+from PySide6.QtGui import QPainter, QPixmap, Qt
 from PySide6.QtCore import QRect
-from utils.paths import BASE_DIR, GUI_DIR, ICONS_DIR
+from utils.paths import ICONS_DIR
+from utils.colors import Colors
 
 
 class CustomPushButton(QPushButton):
@@ -29,12 +30,12 @@ class CustomPushButton(QPushButton):
             height=40,
             minimum_width=50,
             text_padding=55,
-            text_color="#FFFFFF",
+            text_color=f"{Colors.COLOR_TEXT_SECONDARY}",
             icon_path="",
             icon_color="#9597A0",
-            btn_color="#181A1B",
-            btn_hover_color="#3A3D42",
-            btn_pressed_color="#202225",
+            btn_color=f"{Colors.COLOR_BTN_BG}",
+            btn_hover_color=f"{Colors.COLOR_BTN_HOVER}",
+            btn_pressed_color=f"{Colors.COLOR_BTN_PRESSED}",
             accent="#4C9AFF",
             is_active=False,
 
@@ -83,10 +84,10 @@ class CustomPushButton(QPushButton):
     def set_style(
             self,
             text_padding=55,
-            text_color='#FFFFFF',
-            btn_color='#2B2D31',
-            btn_hover_color='#3A3D42',
-            btn_pressed_color='#202225',
+            text_color=f"{Colors.COLOR_TEXT_SECONDARY}",
+            btn_color=f"{Colors.COLOR_BTN_BG}",
+            btn_hover_color=f"{Colors.COLOR_BTN_HOVER}",
+            btn_pressed_color=f"{Colors.COLOR_BTN_PRESSED}",
             is_active=False,
 
 
