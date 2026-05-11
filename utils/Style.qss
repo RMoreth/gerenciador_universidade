@@ -3,6 +3,19 @@ QWidget {{
     color: {COLOR_TEXT_PRIMARY};
 }}
 
+QFrame#menu {{
+    background-color: {COLOR_BG_SECONDARY};
+}}
+
+#menu QFrame {{
+    background-color: {COLOR_BG_SECONDARY};
+
+}}
+
+#content #bottom_bar,
+#content #bottom_bar QFrame {{
+    background-color: {COLOR_BG_TERTIARY}; color: {COLOR_TEXT_SECONDARY}
+}}
 
 
 QComboBox {{
@@ -24,7 +37,7 @@ QComboBox::down-arrow {{
     height: 12px;
 }}
 QComboBox:focus {{
-    background-color: {COLOR_ACCENT_PRIMARY};
+    background-color: {COLOR_ACCENT_ALUNOS};
     
 }}
 QComboBox:hover {{
@@ -40,29 +53,83 @@ QComboBox::drop-down:pressed {{
 
 }}
 
-#pagealunos QPushButton {{
-    background-color: {COLOR_BORDER_FOCUS};
+#pagealuno QPushButton {{
+    background-color: {COLOR_BTN_BG};
     border-radius: 6px;
     padding: 6px;
+    color: {COLOR_TEXT_SECONDARY};
+    border: 1px solid {COLOR_BORDER_DEFAULT};
 }}
 
-#pagealunos QPushButton:hover {{
+#pagealuno QPushButton:hover {{
     background-color: {COLOR_BTN_HOVER};
 }}
 
-#pagealunos QPushButton:pressed {{
+#pagealuno QPushButton:pressed {{
     background-color: {COLOR_BTN_PRESSED};
 }}
 
-#pagealunos QLineEdit {{
+QPushButton#btn_add_aluno  {{
     background-color: {COLOR_ACCENT_ALUNOS};
+    border-radius: 10px;
+    padding: 6px 16px;
+    color: {COLOR_ACCENT_ALUNOS_TEXT};
+    border: 1px solid {COLOR_ACCENT_ALUNOS_PRESSED};
+}}
+
+QPushButton:hover#btn_add_aluno  {{
+    background-color: {COLOR_ACCENT_ALUNOS_HOVER};
+}}
+
+QPushButton:pressed#btn_add_aluno  {{
+    background-color: {COLOR_ACCENT_ALUNOS_PRESSED};
+}}
+
+#pagealuno QLineEdit {{
+    background-color: {COLOR_INPUT_BG};
     color: {COLOR_INPUT_TEXT};
     border: 1px solid {COLOR_INPUT_BORDER};
     border-radius: 6px;
     padding: 6px 8px;
 }}
 
-#paealunos QLineEdit:focus {{
-    border: 1px solid {COLOR_ACCENT_PRIMARY};
+#pagealuno QLineEdit:focus {{
+    border: 1px solid {COLOR_ACCENT_ALUNOS};
 }}
 
+#pagealuno QTableView {{
+    background-color: {COLOR_TABLE_BG};
+    alternate-background-color: {COLOR_TABLE_ROW_ALT};
+    color: {COLOR_TABLE_TEXT};
+    border: 1px solid {COLOR_ACCENT_ALUNOS};
+    border-radius: 6px;
+    gridline-color: {COLOR_ACCENT_ALUNOS};
+    selection-background-color: {COLOR_TABLE_SELECTED};
+    selection-color: {COLOR_TABLE_TEXT};
+}}
+
+#pagealuno QTableView::item {{
+    padding: 2px;
+    border: none;
+}}
+
+#pagealuno QTableView::item:hover {{
+    background-color: {COLOR_TABLE_HOVER};
+}}
+
+#pagealuno QTableView::item:selected {{
+    background-color: {COLOR_TABLE_SELECTED};
+    color: {COLOR_TABLE_TEXT};
+}}
+
+#pagealuno QHeaderView::section {{
+    background-color: {COLOR_TABLE_HEADER_BG};
+    color: {COLOR_TABLE_HEADER_TEXT};
+}}
+#pagealuno QHeaderView::section:hover {{
+    background-color: {COLOR_TABLE_HOVER};
+}}
+
+#pagealuno QTableCornerButton::section {{
+    background-color: {COLOR_TABLE_HEADER_BG};
+}}

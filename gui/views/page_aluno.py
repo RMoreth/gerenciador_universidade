@@ -16,21 +16,32 @@
 
 # IMPORTS
 
-from PySide6.QtWidgets import QWidget
+from PySide6.QtWidgets import QMenu, QSizePolicy, QWidget, QAbstractItemView, QHeaderView
 from PySide6.QtGui import QPalette, QColor
-from PySide6.QtCore import QTimer
+from PySide6.QtCore import QTimer, Qt
+
+from gui.models.multi_column_filter_proxy import MultiColumnFilterProxy
+from gui.views.add_aluno_dialog import ADDAlunoDialog
 from gui.ui.aluno import Ui_PageAluno
 from utils.colors import Colors
 
 
 class PageAluno(QWidget):
-    def __init__(self):
+    def __init__(self, controller):
         super().__init__()
 
+        self.controller = controller
+        self.aluno_controller = controller.aluno
+        self.lookup = controller.lookup
+
         self.ui = Ui_PageAluno()
+
         self.ui.setupUi(self)
         self.setup_ui()
+        self.load_curso_combobox()
+        self.setup_table()
         self.setup_connections()
+
         QTimer.singleShot(0, self.apply_placeholder)
 
     def apply_placeholder(self):
@@ -38,18 +49,141 @@ class PageAluno(QWidget):
         palette.setColor(QPalette.PlaceholderText,
                          QColor(Colors.COLOR_INPUT_PLACEHOLDER))
         self.ui.search_input.setPalette(palette)
-        self.ui.combobox_ativo.setPalette(palette)
-        self.ui.combobox_curso.setPalette(palette)
-        self.ui.combobox_departamento.setPalette(palette)
-        print(self.objectName())
 
         self.ui.search_input.update()
 
+    def setup_table(self):
+
+        # set model and proxy model
+        self.model = self.aluno_controller.alunos_model_load()
+
+        self.proxy_model = MultiColumnFilterProxy(columns=[0, 1])
+        self.proxy_model.setSourceModel(self.model)
+        self.proxy_model.setFilterCaseSensitivity(Qt.CaseInsensitive)
+        self.proxy_model.setFilterKeyColumn(-1)
+
+        self.ui.tableview_alunos.setModel(self.proxy_model)
+
+        # set tableview properties
+
+        self.ui.tableview_alunos.setSelectionBehavior(
+            QAbstractItemView.SelectRows
+        )
+
+        self.ui.tableview_alunos.setSelectionMode(
+            QAbstractItemView.SingleSelection
+        )
+        self.ui.tableview_alunos.setEditTriggers(
+            QAbstractItemView.NoEditTriggers
+        )
+
+        self.ui.tableview_alunos.setAlternatingRowColors(True)
+        self.ui.tableview_alunos.verticalHeader().setVisible(False)
+
+        header = self.ui.tableview_alunos.horizontalHeader()
+
+        header.setSectionResizeMode(0, QHeaderView.Fixed)
+        self.ui.tableview_alunos.setColumnWidth(0, 60)
+
+        header.setSectionResizeMode(1, QHeaderView.Stretch)
+
+        header.setSectionResizeMode(2, QHeaderView.Stretch)
+
+        header.setSectionResizeMode(3, QHeaderView.Fixed)
+        self.ui.tableview_alunos.setColumnWidth(3, 120)
+
+        header.setSectionResizeMode(4, QHeaderView.Fixed)
+        self.ui.tableview_alunos.setColumnWidth(4, 120)
+
+        header.setSectionResizeMode(5, QHeaderView.Stretch)
+
+        self.ui.tableview_alunos.horizontalHeader().setStretchLastSection(True)
+
+        # CONTEXT MENU
+
+        self.ui.tableview_alunos.setContextMenuPolicy(
+            Qt.CustomContextMenu
+        )
+        self.ui.tableview_alunos.customContextMenuRequested.connect(
+            self.open_context_menu
+        )
+
+        # TOOLTIP
+
+        self.ui.tableview_alunos.setToolTip(
+            "Clique com o botão direito para opções de aluno"
+        )
+
     def setup_ui(self):
-        pass
+        self.ui.verticalLayout.setContentsMargins(0, 0, 0, 0)
+        self.ui.verticalLayout.setSpacing(10)
+
+        # BTN_ADD_ALUNO
+        self.ui.btn_add_aluno.setMinimumHeight(40)
+        self.ui.btn_add_aluno.setMaximumHeight(40)
+
+        self.ui.btn_add_aluno.setMaximumWidth(220)
+        self.ui.btn_add_aluno.setMinimumWidth(160)
+
+        self.ui.btn_add_aluno.setText("CADASTRAR ALUNO")
+        self.ui.btn_add_aluno.clicked.connect(self.open_add_dialog)
+
+        # CONFIG COMBOBOX SIZES AND PLACEHOLDER
+        self.ui.combobox_curso, self.setSizePolicy(
+            QSizePolicy.Expanding, QSizePolicy. Fixed)
+        self.ui.combobox_ativo, self.setSizePolicy(
+            QSizePolicy.Expanding, QSizePolicy. Fixed)
+
+        # INSERT COMBOBOX ITENS
+
+        self.ui.combobox_ativo.addItems(["Todos os Status",
+                                        "ativo",
+                                         "inativo",
+                                         "trancado",
+                                         ])
+
+        self.ui.search_input.setMinimumWidth(400)
+
+    def load_curso_combobox(self):
+
+        cursos = self.lookup.get_curso_names()
+
+        self.ui.combobox_curso.addItem("Todos os Cursos")
+        self.ui.combobox_curso.addItems(cursos)
+
+    def open_context_menu(self, position):
+        index = self.ui.tableview_alunos.indexAt(position)
+
+        if not index.isValid():
+            return
+
+        row = index.row()
+
+        menu = QMenu()
+        editar = menu.addAction("Editar")
+        excluir = menu.addAction("Excluir")
+
+        action = menu.exec(
+            self.ui.tableview_alunos.mapToGlobal(position)
+        )
+
+        if action == editar:
+            print(f"Editar linha {row}")
+        elif action == excluir:
+            print(f"Excluir linha {row}")
 
     def setup_connections(self):
         self.ui.search_input.textChanged.connect(self.on_search)
+        self.ui.combobox_curso.currentTextChanged.connect(
+            self.on_curso_changed
+        )
 
     def on_search(self, text):
-        print(text)
+        self.proxy_model.set_search_text(text)
+
+    def on_curso_changed(self, text):
+        self.proxy_model.set_curso_filter(text)
+
+    def open_add_dialog(self):
+        dialog = ADDAlunoDialog(self.controller)
+        dialog.exec()

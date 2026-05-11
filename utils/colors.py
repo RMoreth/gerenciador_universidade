@@ -1,11 +1,11 @@
 class Colors:
     # CORES BASE (fundos)
     # BACKGROUND
-    COLOR_BG_PRIMARY = "#0D0F12"   # fundo geral (mais escuro)
-    COLOR_BG_SECONDARY = "#15171C"   # containers
-    COLOR_BG_TERTIARY = "#1C1F26"   # cards / tabela
-    COLOR_BG_HOVER = "#23262E"   # hover geral
-    COLOR_BG_ACTIVE = "#2A2E38"   # item ativo
+    COLOR_BG_PRIMARY = "#0B0E12"   # fundo geral (mais escuro)
+    COLOR_BG_SECONDARY = "#161A22"   # containers
+    COLOR_BG_TERTIARY = "#202532"   # cards / tabela
+    COLOR_BG_HOVER = "#2A3140"   # hover geral
+    COLOR_BG_ACTIVE = "#343C4F"   # item ativo
 
     # ACCENT (cores principais)
     COLOR_ACCENT_PRIMARY = "#6C5CE7"   # roxo principal
@@ -13,6 +13,14 @@ class Colors:
     COLOR_ACCENT_PRESSED = "#5A4ED1"
 
     COLOR_ACCENT_ALUNOS = "#00C896"
+    COLOR_ACCENT_ALUNOS_HOVER = "#1AD9A5"
+    COLOR_ACCENT_ALUNOS_PRESSED = "#00A87A"
+
+    # TEXT SOBRE ACCENT (Alunos)
+    # texto principal sobre o verde (escuro)
+    COLOR_ACCENT_ALUNOS_TEXT = "#0D0F12"
+    # texto alternativo (claro, para variações)
+    COLOR_ACCENT_ALUNOS_TEXT_ALT = "#EAFBF6"
 
     # TEXTO
     COLOR_TEXT_PRIMARY = "#FFFFFF"   # títulos
@@ -120,4 +128,8 @@ class Colors:
 
                 "COLOR_TAG_INACTIVE_BG": Colors.COLOR_TAG_INACTIVE_BG,
                 "COLOR_TAG_INACTIVE_TEXT": Colors.COLOR_TAG_INACTIVE_TEXT,
+                "COLOR_ACCENT_ALUNOS_HOVER": Colors.COLOR_ACCENT_ALUNOS_HOVER,
+                "COLOR_ACCENT_ALUNOS_PRESSED": Colors.COLOR_ACCENT_ALUNOS_PRESSED,
+                "COLOR_ACCENT_ALUNOS_TEXT": Colors.COLOR_ACCENT_ALUNOS_TEXT,
+                "COLOR_ACCENT_ALUNOS_TEXT_ALT": Colors.COLOR_ACCENT_ALUNOS_TEXT_ALT
                 }

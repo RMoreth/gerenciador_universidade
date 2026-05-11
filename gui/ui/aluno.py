@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 ################################################################################
-## Form generated from reading UI file 'designergvHtWp.ui'
+## Form generated from reading UI file 'untitledmSLlsi.ui'
 ##
 ## Created by: Qt User Interface Compiler version 6.11.0
 ##
@@ -79,13 +79,9 @@ class Ui_PageAluno(object):
 
         self.combobox_curso = QComboBox(self.frame_search_aluno)
         self.combobox_curso.setObjectName(u"combobox_curso")
+        self.combobox_curso.setStyleSheet(u"border-radius: 8px;")
 
         self.horizontalLayout_2.addWidget(self.combobox_curso)
-
-        self.combobox_departamento = QComboBox(self.frame_search_aluno)
-        self.combobox_departamento.setObjectName(u"combobox_departamento")
-
-        self.horizontalLayout_2.addWidget(self.combobox_departamento)
 
         self.combobox_ativo = QComboBox(self.frame_search_aluno)
         self.combobox_ativo.setObjectName(u"combobox_ativo")
@@ -95,7 +91,6 @@ class Ui_PageAluno(object):
         self.search_input.raise_()
         self.combobox_curso.raise_()
         self.combobox_ativo.raise_()
-        self.combobox_departamento.raise_()
 
         self.verticalLayout.addWidget(self.frame_search_aluno)
 
