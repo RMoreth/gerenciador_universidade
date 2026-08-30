@@ -25,7 +25,7 @@ class MultiColumnFilterProxy(QSortFilterProxyModel):
         self.columns = columns or []
         self.search_text = ""
         self.curso_filter = ""
-        self.departamento_filter = ""
+        self.status_filter = ""
 
     def filterAcceptsRow(self, source_row, source_parent):
         model = self.sourceModel()
@@ -59,7 +59,17 @@ class MultiColumnFilterProxy(QSortFilterProxyModel):
             or curso == self.curso_filter
         )
 
-        return text_ok and curso_ok
+        status = str(
+            model.index(source_row, 6).data()
+        ).lower()
+
+        status_ok = (
+            not self.status_filter
+            or self.status_filter == "todos os status"
+            or status == self.status_filter
+        )
+
+        return text_ok and curso_ok and status_ok
 
     def set_search_text(self, text):
         self.search_text = text.lower()
@@ -67,4 +77,8 @@ class MultiColumnFilterProxy(QSortFilterProxyModel):
 
     def set_curso_filter(self, curso):
         self.curso_filter = curso.lower()
+        self.invalidateFilter()
+
+    def set_status_filter(self, status):
+        self.status_filter = status.lower()
         self.invalidateFilter()

@@ -53,6 +53,8 @@ QComboBox::drop-down:pressed {{
 
 }}
 
+
+
 #pagealuno QPushButton {{
     background-color: {COLOR_BTN_BG};
     border-radius: 6px;
@@ -133,3 +135,265 @@ QPushButton:pressed#btn_add_aluno  {{
 #pagealuno QTableCornerButton::section {{
     background-color: {COLOR_TABLE_HEADER_BG};
 }}
+
+QDialog#add_aluno_dialog,
+QDialog#edit_aluno_dialog {{
+    background-color: {COLOR_BG_PRIMARY};
+    color: {COLOR_TEXT_PRIMARY};
+}}
+
+QFrame#frame_dados_pessoais,
+QFrame#frame_telefone,
+QFrame#frame_endereco
+  {{
+    border: 1px solid {COLOR_BORDER_DEFAULT};
+    border-radius: 10px;
+}}
+
+#add_aluno_dialog QFrame,
+#edit_aluno_dialog QFrame {{
+    background-color: {COLOR_BG_SECONDARY};
+    border: 1px solid {COLOR_BORDER_DEFAULT};
+    
+}}
+
+QLabel#lb_cadastrar_aluno {{
+    font-size: 22px;
+    font-weight: bold;
+    color: {COLOR_TEXT_PRIMARY};
+}}
+
+QLabel#lb_dados_pessoais,
+QLabel#lb_endereco,
+QLabel#lb_telefones {{
+    font-size: 16px;
+    font-weight: bold;
+    color: {COLOR_ACCENT_ALUNOS_PRESSED};
+    padding-top: 6px;
+    padding-bottom: 6px;
+}}
+
+#add_aluno_dialog QLineEdit,
+#add_aluno_dialog QComboBox,
+#add_aluno_dialog QDateEdit,
+#edit_aluno_dialog QLineEdit,
+#edit_aluno_dialog QComboBox,
+#edit_aluno_dialog QDateEdit  {{
+    background-color: {COLOR_INPUT_BG};
+    color: {COLOR_INPUT_TEXT};
+    border: 1px solid {COLOR_INPUT_BORDER};
+    border-radius: 6px;
+    padding: 6px 8px;
+}}
+
+
+
+#add_aluno_dialog QLineEdit[validation="valid"],
+#edit_aluno_dialog QLineEdit[validation="valid"] {{
+    border: 1px solid #00C896;
+}}
+
+#add_aluno_dialog QLineEdit:focus,
+#add_aluno_dialog QComboBox:focus,
+#add_aluno_dialog QDateEdit:focus,
+#edit_luno_dialog QLineEdit:focus,
+#edit_luno_dialog QComboBox:focus,
+#edit_luno_dialog QDateEdit:focus {{
+    border: 1px solid {COLOR_ACCENT_ALUNOS};
+}}
+
+#add_aluno_dialog QLineEdit:hover,
+#add_aluno_dialog QComboBox:hover,
+#add_aluno_dialog QDateEdit:hover,
+#edit_aluno_dialog QLineEdit:hover,
+#edit_aluno_dialog QComboBox:hover,
+#edit_aluno_dialog QDateEdit:hover {{
+    background-color: {COLOR_BTN_HOVER};
+}}
+
+#add_aluno_dialog QLineEdit[validation="invalid"],
+#add_aluno_dialog QComboBox[validation="invalid"],
+#add_aluno_dialog QDateEdit[validation="invalid"],
+#edit_aluno_dialog QLineEdit[validation="invalid"],
+#edit_aluno_dialog QComboBox[validation="invalid"],
+#edit_aluno_dialog QDateEdit[validation="invalid"] {{
+    border: 1px solid red;
+}}
+
+QComboBox#input_curso {{
+    min-height: 36px;
+    font-size: 18pt;
+    font-weight: bold;
+    border-radius: 8px
+}}
+
+QComboBox#input_curso {{
+    width: 30px;
+    border: none;
+}}
+
+QComboBox#input_curso QListView {{
+    min-height: 30px;
+}}
+QComboBox#input_curso QListView::item {{
+    min-height: 30px;
+}}
+
+
+#add_aluno_dialog QDateEdit::drop-down,
+#edit_aluno_dialog QDateEdit::drop-down {{
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 25px;
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+    background-color: {COLOR_BTN_BG}
+}}
+#add_aluno_dialog QDateEdit::down-arrow,
+#edit_aluno_dialog QDateEdit::down-arrow {{
+    image: url("{ICON_DOWN}");
+    width: 12px;
+    height: 12px;
+}}
+#add_aluno_dialog QTableWidget,
+#edit_aluno_dialog QTableWidget {{
+    background-color: {COLOR_TABLE_BG};
+    alternate-background-color: {COLOR_TABLE_ROW_ALT};
+    color: {COLOR_TABLE_TEXT};
+    border: 1px solid {COLOR_ACCENT_ALUNOS};
+    border-radius: 6px;
+    gridline-color: {COLOR_ACCENT_ALUNOS};
+    selection-background-color: {COLOR_TABLE_SELECTED};
+    selection-color: {COLOR_TABLE_TEXT};
+}}
+
+#add_aluno_dialog QTableView,
+#edit_aluno_dialog QTableView {{
+    background-color: {COLOR_TABLE_BG};
+    alternate-background-color: {COLOR_TABLE_ROW_ALT};
+    color: {COLOR_TABLE_TEXT};
+    border: 1px solid {COLOR_ACCENT_ALUNOS};
+    border-radius: 6px;
+    gridline-color: {COLOR_ACCENT_ALUNOS};
+    selection-background-color: {COLOR_TABLE_SELECTED};
+    selection-color: {COLOR_TABLE_TEXT};
+}}
+
+#add_aluno_dialog QTableView::item,
+#edit_aluno_dialog QTableView::item {{
+    padding: 2px;
+    border: none;
+}}
+
+#add_aluno_dialog QTableView::item:hover,
+#edit_aluno_dialog QTableView::item:hover {{
+    background-color: {COLOR_TABLE_HOVER};
+}}
+
+#add_aluno_dialog QTableView::item:selected,
+#edit_aluno_dialog QTableView::item:selected {{
+    background-color: {COLOR_TABLE_SELECTED};
+    color: {COLOR_TABLE_TEXT};
+    border: 1px solid {COLOR_ACCENT_HOVER};
+}}
+
+#add_aluno_dialog QHeaderView::section,
+#edit_aluno_dialog QHeaderView::section {{
+    background-color: {COLOR_TABLE_HEADER_BG};
+    color: {COLOR_TABLE_HEADER_TEXT};
+}}
+#add_aluno_dialog QHeaderView::section:hover,
+#edit_aluno_dialog QHeaderView::section:hover {{
+    background-color: {COLOR_TABLE_HOVER};
+}}
+
+#add_aluno_dialog QTableCornerButton::section,
+#edit_aluno_dialog QTableCornerButton::section {{
+    background-color: {COLOR_TABLE_HEADER_BG};
+}}
+
+
+
+
+
+QPushButton#btn_adicionar_telefone {{
+    background-color: {COLOR_BTN_BG};
+    color: {COLOR_TEXT_SECONDARY};
+    border: 1px solid {COLOR_ACCENT_ALUNOS};
+    border-radius: 6px;
+    padding: 6px 12px;
+    max-width: 200px;
+}}
+
+QPushButton#btn_adicionar_telefone:hover {{
+    background-color: {COLOR_ACCENT_ALUNOS_HOVER};
+    color: {COLOR_ACCENT_ALUNOS_TEXT};
+
+
+}}
+
+QPushButton#btn_adicionar_telefone:pressed {{
+    background-color: {COLOR_ACCENT_ALUNOS_PRESSED};
+    color: {COLOR_ACCENT_ALUNOS_TEXT};
+
+}}
+
+QPushButton#btn_excluir_telefone {{
+    background-color: {COLOR_BTN_BG};
+    color: {COLOR_TEXT_SECONDARY};
+    border: 1px solid {COLOR_BORDER_STRONG};
+    border-radius: 6px;
+    padding: 6px 12px;
+    max-width: 200px;
+}}
+
+QPushButton#btn_excluir_telefone:hover {{
+    background-color: {COLOR_WARNING};
+    color: {COLOR_ACCENT_ALUNOS_TEXT};
+}}
+
+QPushButton#btn_excluir_telefone:pressed {{
+    background-color: {COLOR_ERROR};
+    color: {COLOR_ACCENT_ALUNOS_TEXT};
+}}
+
+QPushButton#btn_salvar {{
+    background-color: {COLOR_ACCENT_ALUNOS};
+    color: {COLOR_ACCENT_ALUNOS_TEXT};
+    border: 1px solid {COLOR_INPUT_BORDER};
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 18px;
+    font-weight: bold;
+}}
+
+QPushButton#btn_salvar::hover {{
+    background-color: {COLOR_ACCENT_ALUNOS_HOVER};
+    color: {COLOR_ACCENT_ALUNOS_TEXT};
+}}
+
+QPushButton#btn_salvar::pressed {{
+    background-color: {COLOR_ACCENT_ALUNOS_PRESSED};
+    color: {COLOR_ACCENT_ALUNOS_TEXT};
+}}
+
+QPushButton#btn_cancelar {{
+    background-color: {COLOR_BTN_BG};
+    color: {COLOR_TEXT_SECONDARY};
+    border: 1px solid {COLOR_WARNING};
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 18px;
+    font-weight: bold;
+}}
+
+QPushButton#btn_cancelar::hover {{
+    background-color: {COLOR_WARNING};
+    color: {COLOR_ACCENT_ALUNOS_TEXT};
+}}
+
+QPushButton#btn_cancelar::pressed {{
+    background-color: {COLOR_ERROR};
+    color: {COLOR_ACCENT_ALUNOS_TEXT};
+}}
+

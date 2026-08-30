@@ -15,7 +15,7 @@
 # ///////////////////////////////////////////////////////////////
 
 from mysql.connector import connect, Error
-from typing import Union, Tuple, List, Any
+from typing import Union, Tuple, List
 
 
 class DatabaseManager:
@@ -158,8 +158,14 @@ class DatabaseManager:
 
         except Error as e:
             print(f"Erro na transação {e}")
+            print(f"queries: {queries}")
+            print(f"valores: {valores}")
+
             self.conn.rollback()  # type: ignore
             return False
+
+        finally:
+            self.desconecta_bd()
 
     def criar_dict(self, query):
         self.conecta_bd()
@@ -180,3 +186,21 @@ class DatabaseManager:
     def lastrowid(self):
         last = self.cursor.lastrowid  # type:ignore
         return last
+
+    def executar_funcao(self, funcao):
+        self.conecta_bd()
+
+        try:
+
+            resultado = funcao(self.cursor)
+
+            self.conn.commit()
+
+            return resultado
+        except Error as e:
+            self.conn.rollback()
+            print(f"Erro na trnsação {e}")
+            return None
+
+        finally:
+            self.desconecta_bd()

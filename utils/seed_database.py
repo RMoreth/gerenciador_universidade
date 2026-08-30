@@ -1,7 +1,7 @@
 from faker import Faker, Factory
 from mysql.connector import connect
 import traceback
-from random import choice, choices, randint
+from random import choice, choices, randint, random
 fake = Faker('pt-BR')
 
 
@@ -193,7 +193,11 @@ class Endereco(Factory):
         self.cidade = fake.city()
         self.bairro = fake.neighborhood()
         self.logradouro = fake.street_name()
-        self.numero = choice([1, 100])
+        self.numero = (
+            randint(1, 100)
+            if random() < 0.8
+            else randint(101, 1000)
+        )
 
     def montar_dict(self):
         print(self.__dict__)

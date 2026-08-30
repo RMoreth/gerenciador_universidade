@@ -74,3 +74,17 @@ class AlunoTableModel(QAbstractTableModel):
         self.beginResetModel()
         self._data = new_data
         self.endResetModel()
+
+    def get_all_data(self):
+        dados = []
+
+        for row in range(self.rowCount()):
+            linha = []
+
+            for column in range(self.columnCount()):
+                index = self.index(row, column)
+                linha.append(self.data(index))
+
+            dados.append(linha)
+
+        return dados

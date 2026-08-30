@@ -17,14 +17,7 @@
 class LookupDAO:
     def __init__(self, db_manager):
         self.db_manager = db_manager
-
-    def get_curso_names(self):
-
-        query = "SELECT nome FROM curso ORDER BY nome"
-
-        dados = self.db_manager.consultar_query(query)
-
-        return [curso['nome'] for curso in dados]
+        self.get_curso_id_names()
 
     def get_departamento_names(self):
 
@@ -40,3 +33,9 @@ class LookupDAO:
             departamentos.append(nome)
 
         return departamentos
+
+    def get_curso_id_names(self):
+        query = "SELECT id_curso, nome FROM curso ORDER BY nome"
+        dados = self.db_manager.consultar_query(query)
+
+        return dados

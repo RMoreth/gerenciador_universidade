@@ -18,9 +18,11 @@
 
 from controllers.aluno_controller import AlunoController
 from database.lookup_dao import LookupDAO
+from controllers.telefone_controller import TelefoneController
 
 
 class Controllers:
     def __init__(self, db_manager):
+        self.telefone = TelefoneController(db_manager)
         self.aluno = AlunoController(db_manager)
         self.lookup = LookupDAO(db_manager)

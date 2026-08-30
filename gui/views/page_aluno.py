@@ -16,12 +16,13 @@
 
 # IMPORTS
 
-from PySide6.QtWidgets import QMenu, QSizePolicy, QWidget, QAbstractItemView, QHeaderView
+from PySide6.QtWidgets import QDialog, QMenu, QSizePolicy, QWidget, QAbstractItemView, QHeaderView, QMessageBox
 from PySide6.QtGui import QPalette, QColor
 from PySide6.QtCore import QTimer, Qt
 
 from gui.models.multi_column_filter_proxy import MultiColumnFilterProxy
 from gui.views.add_aluno_dialog import ADDAlunoDialog
+from gui.views.edit_aluno_dialog import EditAlunoDialog
 from gui.ui.aluno import Ui_PageAluno
 from utils.colors import Colors
 
@@ -137,8 +138,8 @@ class PageAluno(QWidget):
         # INSERT COMBOBOX ITENS
 
         self.ui.combobox_ativo.addItems(["Todos os Status",
-                                        "ativo",
-                                         "inativo",
+                                        "ativa",
+                                         "inativa",
                                          "trancado",
                                          ])
 
@@ -146,18 +147,18 @@ class PageAluno(QWidget):
 
     def load_curso_combobox(self):
 
-        cursos = self.lookup.get_curso_names()
+        cursos = self.lookup.get_curso_id_names()
 
-        self.ui.combobox_curso.addItem("Todos os Cursos")
-        self.ui.combobox_curso.addItems(cursos)
+        self.ui.combobox_curso.addItem("Todos os Cursos", None)
+
+        for curso in cursos:
+            self.ui.combobox_curso.addItem(curso['nome'], curso["id_curso"])
 
     def open_context_menu(self, position):
         index = self.ui.tableview_alunos.indexAt(position)
 
         if not index.isValid():
             return
-
-        row = index.row()
 
         menu = QMenu()
         editar = menu.addAction("Editar")
@@ -168,14 +169,33 @@ class PageAluno(QWidget):
         )
 
         if action == editar:
-            print(f"Editar linha {row}")
+            id_aluno = index.siblingAtColumn(0).data()
+            print(f"editar id_aluno {id_aluno}")
+            self.open_edit_dialog(id_aluno)
         elif action == excluir:
-            print(f"Excluir linha {row}")
+            id_aluno = index.siblingAtColumn(0).data()
+
+            resposta = QMessageBox.question(
+                self.ui.tableview_alunos,
+                "Excluir aluno",
+                "Tem certeza que deseja excluir este aluno?\n"
+                "Essa operação não poderá ser desfeita",
+                QMessageBox.StandardButton.Yes
+                | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No
+            )
+            if resposta == QMessageBox.StandardButton.Yes:
+
+                resultado = self.aluno_controller.delete_aluno(id_aluno)
+                print(resultado)
 
     def setup_connections(self):
         self.ui.search_input.textChanged.connect(self.on_search)
         self.ui.combobox_curso.currentTextChanged.connect(
             self.on_curso_changed
+        )
+        self.ui.combobox_ativo.currentTextChanged.connect(
+            self.on_status_changed
         )
 
     def on_search(self, text):
@@ -184,6 +204,23 @@ class PageAluno(QWidget):
     def on_curso_changed(self, text):
         self.proxy_model.set_curso_filter(text)
 
+    def on_status_changed(self, text):
+        self.proxy_model.set_status_filter(text)
+
     def open_add_dialog(self):
         dialog = ADDAlunoDialog(self.controller)
-        dialog.exec()
+        resultado = dialog.exec()
+        if resultado == QDialog.Accepted:
+            id_aluno = dialog.id_aluno
+
+            self.model = self.aluno_controller.alunos_model_load()
+
+            self.ui.search_input.setText(str(id_aluno))
+            self.on_search()
+
+    def open_edit_dialog(self, id_aluno):
+        dialog = EditAlunoDialog(self.controller, id_aluno)
+        resultado = dialog.exec()
+        if resultado == QDialog.Accepted:
+            self.model = self.aluno_controller.alunos_model_load()
+            self.ui.search_input.setText(str(id_aluno))
